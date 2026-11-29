@@ -117,7 +117,9 @@ git config --global init.defaultBranch &lt;branch&gt;   # שם ברירת המח
       <p>מסמן שינויים שייכנסו ל-commit הבא (staging). <code>git status</code> מראה מה מסומן ומה לא.</p>
       <pre><code>git status
 git add .              # כל השינויים בתיקייה
-git add index.html     # קובץ אחד</code></pre>
+git add index.html     # קובץ אחד
+git add -p             # עובר על השינויים חלק אחר חלק ובוחרים מה להוסיף</code></pre>
+      <p><code>-p</code> (patch) מאפשר לפצל שינויים באותו קובץ לכמה commits, כשהם עוסקים בנושאים שונים. הוא אינטראקטיבי: לכל חלק עונים <code>y</code> (להוסיף), <code>n</code> (לדלג), <code>s</code> (לפצל לחלקים קטנים יותר) או <code>q</code> (לסיים). <code>git diff --staged</code> מראה מה כבר סומן. כלים גרפיים כמו GitHub Desktop ו-WebStorm מאפשרים את אותו דבר בבחירת שורות.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
