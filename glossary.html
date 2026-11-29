@@ -144,7 +144,7 @@ git add -p             # עובר על השינויים חלק אחר חלק ו�
       <pre><code>git commit -m "Add glossary page"
 git commit --amend --no-edit       # מצרף את מה שסומן ל-commit האחרון, באותה הודעה
 git commit --amend -m "New text"   # מחליף את ההודעה של ה-commit האחרון</code></pre>
-      <p><code>--amend</code> מחליף את ה-commit האחרון ב-commit חדש, שכולל את התוכן הקודם ועוד את מה שסומן עכשיו עם <code>git add</code>. שינויים שלא סומנו לא נכנסים. ה-commit החדש מקבל מזהה חדש, ולכן משתמשים בזה רק לפני <code>push</code>: אחרי push, תיקון כזה מחייב push בכוח ועלול לשבש למי שכבר משך את ה-commit הישן. <code>--no-edit</code> שומר את ההודעה הקיימת. בלעדיו, git פותח עורך כדי לערוך אותה.</p>
+      <p><code>--amend</code> מחליף את ה-commit האחרון ב-commit חדש, שכולל את התוכן הקודם ועוד את מה שסומן עכשיו עם <code>git add</code>. שינויים שלא סומנו לא נכנסים. ה-commit החדש מקבל מזהה חדש, ולכן משתמשים בזה רק לפני <code>push</code>: אחרי push, תיקון כזה מחייב <a class="term-link" href="#git-push">push בכוח</a> ועלול לשבש למי שכבר משך את ה-commit הישן. <code>--no-edit</code> שומר את ההודעה הקיימת. בלעדיו, git פותח עורך כדי לערוך אותה.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
@@ -168,7 +168,10 @@ git log -3 --format="%h %ae"   # מזהה מקוצר וכתובת המייל ש�
     <article class="term" id="git-push">
       <h3><code>git push</code></h3>
       <p>שולח את ה-commits המקומיים לריפו המרוחק. בריפו שמחובר ל-GitHub Pages, ה-push הוא גם הפרסום.</p>
-      <pre><code>git push</code></pre>
+      <pre><code>git push
+git push --force-with-lease   # דוחף היסטוריה ששונתה, רק אם אף אחד לא דחף בינתיים
+git push --force              # דורס את ההיסטוריה המרוחקת בלי לבדוק</code></pre>
+      <p><b>push בכוח:</b> רגיל, git דוחה push אם ההיסטוריה המקומית לא ממשיכה את זו שב-GitHub, למשל אחרי <code>git commit --amend</code> ל-commit שכבר נדחף. <code>--force</code> דורס את ההיסטוריה המרוחקת בהיסטוריה המקומית, ו-commits שקיימים רק שם הולכים לאיבוד. <code>--force-with-lease</code> בטוח יותר: הוא דורס רק אם הענף המרוחק עדיין במצב שה-git המקומי מכיר, ונכשל אם מישהו דחף בינתיים. כדאי להימנע מהם בענף משותף, ולהשתמש בהם רק כשברור מה נדרס.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
