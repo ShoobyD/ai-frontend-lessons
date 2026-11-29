@@ -31,7 +31,7 @@
       <p>מתחיל שיחה חדשה עם הקשר ריק. ההיסטוריה של השיחה הקודמת נעלמת מההקשר, אבל קובצי ההוראות (<code>CLAUDE.md</code> וחוקים) נשארים. השיחה הקודמת עדיין זמינה דרך <a class="term-link" href="#resume"><code>/resume</code></a>.</p>
       <p><b>מתי משתמשים:</b> כשעוברים למשימה חדשה, וכשמשנים קובץ הוראות באמצע שיחה ורוצים שהשינוי ייכנס לתוקף.</p>
       <pre><code>/clear
-/clear refactor-header     # נותן שם לשיחה הקודמת, כדי למצוא אותה ב-/resume</code></pre>
+/clear refactor-header     # <span class="c" dir="rtl">נותן שם לשיחה הקודמת, כדי למצוא אותה ב-/resume</span></code></pre>
       <p class="meta">שמות נוספים: <code>/reset</code>, <code>/new</code> · נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
     </article>
 
@@ -47,8 +47,8 @@
       <h3><code>/resume</code></h3>
       <p>חוזר לשיחה קודמת, עם כל ההיסטוריה שלה. בלי ארגומנט נפתחת רשימה לבחירה. אפשר גם להתחיל את Claude Code ישירות בשיחה קודמת מהטרמינל.</p>
       <pre><code>/resume
-claude --continue          # השיחה האחרונה בתיקייה הנוכחית
-claude --resume           # רשימת שיחות לבחירה</code></pre>
+claude --continue          # <span class="c" dir="rtl">השיחה האחרונה בתיקייה הנוכחית</span>
+claude --resume           # <span class="c" dir="rtl">רשימת שיחות לבחירה</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
     </article>
     <article class="term" id="context">
@@ -56,7 +56,7 @@ claude --resume           # רשימת שיחות לבחירה</code></pre>
       <p>מציג כמה מקום תופס כל חלק בהקשר של השיחה: הנחיות המערכת, כלים, קובצי הוראות והודעות. התצוגה היא רשת צבעונית, ומתחתיה הצעות לחיסכון במקום.</p>
       <p><b>מתי משתמשים:</b> כדי לוודא שקובץ הוראות באמת נטען (מופיע תחת <b>Memory files</b>), וכדי להבין למה ההקשר מתמלא מהר.</p>
       <pre><code>/context
-/context all     # מציג את הפירוט המלא של כל פריט</code></pre>
+/context all     # <span class="c" dir="rtl">מציג את הפירוט המלא של כל פריט</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
     </article>
   </section>
@@ -70,9 +70,9 @@ claude --resume           # רשימת שיחות לבחירה</code></pre>
       <p>מפעיל מצב דיבוג, שכותב לוג מפורט של מה ש-Claude Code עושה מאחורי הקלעים: טעינת קבצים, חיבור לשרתי MCP, הרצת hooks ועוד. אפשר לסנן לפי קטגוריות.</p>
       <p><b>מתי משתמשים:</b> כשמשהו לא נטען כמו שציפינו. למשל, חוק עם <code>paths</code> שנטען תמיד בגלל YAML שבור: הלוג מראה את שגיאת הפענוח.</p>
       <pre><code>claude --debug
-claude --debug='mcp,startup'         # רק הקטגוריות האלה
-claude --debug='!mcp'                # הכול חוץ מ-mcp
-claude --debug-file ./debug.log      # כותב את הלוג לקובץ, ומפעיל דיבוג</code></pre>
+claude --debug='mcp,startup'         # <span class="c" dir="rtl">רק הקטגוריות האלה</span>
+claude --debug='!mcp'                # <span class="c" dir="rtl">הכול חוץ מ-mcp</span>
+claude --debug-file ./debug.log      # <span class="c" dir="rtl">כותב את הלוג לקובץ, ומפעיל דיבוג</span></code></pre>
       <p>הסינון עובד רק בצורה עם <code>=</code>. בתוך שיחה שכבר רצה, <code>/debug</code> מפעיל לוג דיבוג מאותו רגע.</p>
       <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
     </article>
@@ -106,17 +106,17 @@ claude --debug-file ./debug.log      # כותב את הלוג לקובץ, ומפ
     <article class="term" id="git-init">
       <h3><code>git init</code></h3>
       <p>הופך את התיקייה הנוכחית לריפו git: יוצר בה תיקייה נסתרת <code>.git</code> שבה נשמרת ההיסטוריה.</p>
-      <pre><code>git init                 # שם הענף לפי init.defaultBranch
-git init -b &lt;branch&gt;     # עם שם ענף מפורש</code></pre>
+      <pre><code>git init                 # <span class="c" dir="rtl">שם הענף לפי init.defaultBranch</span>
+git init -b &lt;branch&gt;     # <span class="c" dir="rtl">עם שם ענף מפורש</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
     <article class="term" id="git-config">
       <h3><code>git config</code></h3>
       <p>קורא או משנה הגדרות של git. בלי דגל, ההגדרה חלה על הריפו הנוכחי בלבד. עם <code>--global</code> היא חלה על כל הריפוזיטוריז של המשתמש.</p>
-      <pre><code>git config user.email                     # מציג את הכתובת שתיכנס ל-commits
+      <pre><code>git config user.email                     # <span class="c" dir="rtl">מציג את הכתובת שתיכנס ל-commits</span>
 git config user.email "123+me@users.noreply.github.com"
-git config --global init.defaultBranch &lt;branch&gt;   # שם ברירת המחדל לריפוזיטוריז חדשים</code></pre>
+git config --global init.defaultBranch &lt;branch&gt;   # <span class="c" dir="rtl">שם ברירת המחדל לריפוזיטוריז חדשים</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
@@ -124,16 +124,16 @@ git config --global init.defaultBranch &lt;branch&gt;   # שם ברירת המח
       <h3><code>git status</code></h3>
       <p>מראה את מצב הריפו: באיזה ענף נמצאים, אילו קבצים השתנו, מה כבר סומן ל-commit הבא ומה עוד לא, ואם יש commits שעוד לא נדחפו (<code>ahead</code>). זו הפקודה לבדוק איתה לפני כל <code>git add</code> ו-<code>git commit</code>.</p>
       <pre><code>git status
-git status --short --branch   # תצוגה מקוצרת</code></pre>
+git status --short --branch   # <span class="c" dir="rtl">תצוגה מקוצרת</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
     <article class="term" id="git-add">
       <h3><code>git add</code></h3>
       <p>מסמן שינויים שייכנסו ל-commit הבא (staging). <a class="term-link" href="#git-status"><code>git status</code></a> מראה מה מסומן ומה לא.</p>
       <pre><code>git status
-git add .              # כל השינויים בתיקייה
-git add index.html     # קובץ אחד
-git add -p             # עובר על השינויים חלק אחר חלק ובוחרים מה להוסיף</code></pre>
+git add .              # <span class="c" dir="rtl">כל השינויים בתיקייה</span>
+git add index.html     # <span class="c" dir="rtl">קובץ אחד</span>
+git add -p             # <span class="c" dir="rtl">עובר על השינויים חלק אחר חלק ובוחרים מה להוסיף</span></code></pre>
       <p><code>-p</code> (patch) מאפשר לפצל שינויים באותו קובץ לכמה commits, כשהם עוסקים בנושאים שונים. הוא אינטראקטיבי: לכל חלק עונים <code>y</code> (להוסיף), <code>n</code> (לדלג), <code>s</code> (לפצל לחלקים קטנים יותר) או <code>q</code> (לסיים). <a class="term-link" href="#git-diff"><code>git diff --staged</code></a> מראה מה כבר סומן. כלים גרפיים כמו GitHub Desktop ו-WebStorm מאפשרים את אותו דבר בבחירת שורות.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
@@ -142,8 +142,8 @@ git add -p             # עובר על השינויים חלק אחר חלק ו�
       <h3><code>git commit</code></h3>
       <p>שומר את השינויים המסומנים כנקודה בהיסטוריה, עם הודעה שמתארת אותם.</p>
       <pre><code>git commit -m "Add glossary page"
-git commit --amend --no-edit       # מצרף את מה שסומן ל-commit האחרון, באותה הודעה
-git commit --amend -m "New text"   # מחליף את ההודעה של ה-commit האחרון</code></pre>
+git commit --amend --no-edit       # <span class="c" dir="rtl">מצרף את מה שסומן ל-commit האחרון, באותה הודעה</span>
+git commit --amend -m "New text"   # <span class="c" dir="rtl">מחליף את ההודעה של ה-commit האחרון</span></code></pre>
       <p><code>--amend</code> מחליף את ה-commit האחרון ב-commit חדש, שכולל את התוכן הקודם ועוד את מה שסומן עכשיו עם <code>git add</code>. שינויים שלא סומנו לא נכנסים. ה-commit החדש מקבל מזהה חדש, ולכן משתמשים בזה רק לפני <code>push</code>: אחרי push, תיקון כזה מחייב <a class="term-link" href="#git-push">push בכוח</a> ועלול לשבש למי שכבר משך את ה-commit הישן. <code>--no-edit</code> שומר את ההודעה הקיימת. בלעדיו, git פותח עורך כדי לערוך אותה.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
@@ -153,24 +153,24 @@ git commit --amend -m "New text"   # מחליף את ההודעה של ה-commit
       <p>מראה מה השתנה, שורה אחר שורה. בלי ארגומנטים: שינויים שעוד לא סומנו. עם <code>--staged</code>: מה שסומן ויכנס ל-commit הבא.</p>
       <pre><code>git diff
 git diff --staged
-git diff --stat          # רק רשימת קבצים ומספר שורות</code></pre>
+git diff --stat          # <span class="c" dir="rtl">רק רשימת קבצים ומספר שורות</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
     <article class="term" id="git-log">
       <h3><code>git log</code></h3>
       <p>מציג את היסטוריית ה-commits של הענף, מהחדש לישן: מזהה, מחבר, תאריך והודעה.</p>
       <pre><code>git log
-git log --oneline -5           # חמשת האחרונים, שורה לכל אחד
-git log --stat                 # עם רשימת הקבצים שהשתנו
-git log -3 --format="%h %ae"   # מזהה מקוצר וכתובת המייל של המחבר</code></pre>
+git log --oneline -5           # <span class="c" dir="rtl">חמשת האחרונים, שורה לכל אחד</span>
+git log --stat                 # <span class="c" dir="rtl">עם רשימת הקבצים שהשתנו</span>
+git log -3 --format="%h %ae"   # <span class="c" dir="rtl">מזהה מקוצר וכתובת המייל של המחבר</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
     <article class="term" id="git-push">
       <h3><code>git push</code></h3>
       <p>שולח את ה-commits המקומיים לריפו המרוחק. בריפו שמחובר ל-GitHub Pages, ה-push הוא גם הפרסום.</p>
       <pre><code>git push
-git push --force-with-lease   # דוחף היסטוריה ששונתה, רק אם אף אחד לא דחף בינתיים
-git push --force              # דורס את ההיסטוריה המרוחקת בלי לבדוק</code></pre>
+git push --force-with-lease   # <span class="c" dir="rtl">דוחף היסטוריה ששונתה, רק אם אף אחד לא דחף בינתיים</span>
+git push --force              # <span class="c" dir="rtl">דורס את ההיסטוריה המרוחקת בלי לבדוק</span></code></pre>
       <p><b>push בכוח:</b> רגיל, git דוחה push אם ההיסטוריה המקומית לא ממשיכה את זו שב-GitHub, למשל אחרי <code>git commit --amend</code> ל-commit שכבר נדחף. <code>--force</code> דורס את ההיסטוריה המרוחקת בהיסטוריה המקומית, ו-commits שקיימים רק שם הולכים לאיבוד. <code>--force-with-lease</code> בטוח יותר: הוא דורס רק אם הענף המרוחק עדיין במצב שה-git המקומי מכיר, ונכשל אם מישהו דחף בינתיים. כדאי להימנע מהם בענף משותף, ולהשתמש בהם רק כשברור מה נדרס.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
@@ -190,7 +190,7 @@ gh repo create my-site --public --source=. --push --description "..." --homepage
       <pre><code>gh repo edit --description "Short description"
 gh repo edit --homepage "https://&lt;user&gt;.github.io/my-site/"
 gh repo edit --add-topic frontend --add-topic ai
-gh repo view --web          # פותח את עמוד הריפו בדפדפן</code></pre>
+gh repo view --web          # <span class="c" dir="rtl">פותח את עמוד הריפו בדפדפן</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
@@ -198,8 +198,8 @@ gh repo view --web          # פותח את עמוד הריפו בדפדפן</co
       <h3><code>gh repo view</code></h3>
       <p>מציג פרטים על ריפו: תיאור, README וכתובת. בתוך תיקייה של ריפו הוא פועל על אותו ריפו.</p>
       <pre><code>gh repo view
-gh repo view --web                                   # פותח בדפדפן
-gh repo view --json description,homepageUrl --jq .   # שדות נבחרים כ-JSON</code></pre>
+gh repo view --web                                   # <span class="c" dir="rtl">פותח בדפדפן</span>
+gh repo view --json description,homepageUrl --jq .   # <span class="c" dir="rtl">שדות נבחרים כ-JSON</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
     <article class="term" id="gh-api">
@@ -226,7 +226,7 @@ gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
       <p>עובר לתיקייה אחרת. נתיב יחסי, כמו <code>cd lessons</code>, מתפרש ביחס לתיקייה הנוכחית, ולכן נכשל אם כבר נמצאים בתוכה. <code>cd ..</code> עולה רמה אחת, ו-<code>cd</code> בלי ארגומנט עובר לתיקיית הבית.</p>
       <pre><code>cd lessons
 cd ..
-cd /c/Users/me/project      # נתיב מלא ב-Git Bash: C: נכתב /c/</code></pre>
+cd /c/Users/me/project      # <span class="c" dir="rtl">נתיב מלא ב-Git Bash:&rlm; C:\ נכתב /c/</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
     <article class="term" id="pwd">
@@ -238,11 +238,11 @@ cd /c/Users/me/project      # נתיב מלא ב-Git Bash: C: נכתב /c/</code
     <article class="term" id="jq">
       <h3><code>jq</code></h3>
       <p>שפה קצרה לסינון ועיבוד של JSON בטרמינל. כותבים "נתיב" בתוך ה-JSON, ומקבלים רק את החלק המבוקש. <code>gh</code> כולל אותה מובנית דרך הדגל <code>--jq</code>, כך שלא צריך להתקין כלום. יש גם כלי עצמאי בשם <code>jq</code>, שמתקינים בנפרד.</p>
-      <pre><code>.status                  # שדה אחד
-.source.branch           # שדה בתוך אובייקט
-.[0]                     # האיבר הראשון במערך
-.[].name                 # השדה name מכל איבר במערך
-{status, url: .html_url} # אובייקט חדש עם שדות נבחרים
+      <pre><code>.status                  # <span class="c" dir="rtl">שדה אחד</span>
+.source.branch           # <span class="c" dir="rtl">שדה בתוך אובייקט</span>
+.[0]                     # <span class="c" dir="rtl">האיבר הראשון במערך</span>
+.[].name                 # <span class="c" dir="rtl">השדה name מכל איבר במערך</span>
+{status, url: .html_url} # <span class="c" dir="rtl">אובייקט חדש עם שדות נבחרים</span>
 
 gh api user --jq .login
 gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
@@ -253,7 +253,7 @@ gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
       <h3><code>touch</code></h3>
       <p>יוצר קובץ ריק אם הוא לא קיים. אם הוא קיים, רק מעדכן את זמן השינוי שלו בלי לגעת בתוכן.</p>
       <pre><code>touch .nojekyll                # Bash
-New-Item .nojekyll             # PowerShell (נכשל אם הקובץ כבר קיים)
+New-Item .nojekyll             # <span class="c" dir="rtl">PowerShell (נכשל אם הקובץ כבר קיים)</span>
 type nul &gt; .nojekyll          # cmd</code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
