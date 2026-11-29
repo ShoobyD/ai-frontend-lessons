@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעורים · מסלול AI בפרונטאנד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lesson.css">
+<script src="lessons.js"></script>
+</head>
+<body>
+<div class="shell">
+  <nav aria-label="שיעורים">
+    <div>
+      <h1>שיעורים</h1>
+      <p class="sub">מסלול מומחה AI בפרונטאנד</p>
+    </div>
+    <a class="glossary-link" id="glossary-link" href="#glossary">מקרא פקודות</a>
+    <div id="list"></div>
+    <div class="pager">
+      <button type="button" id="prev">→ הקודם</button>
+      <button type="button" id="next">הבא ←</button>
+    </div>
+  </nav>
+  <iframe id="frame" title="שיעור"></iframe>
+</div>
+<script>
+(function(){
+  var lessons = window.LESSONS || [];
+  var list = document.getElementById('list'), frame = document.getElementById('frame');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+
+  // Group the main track by week, then the appendix last.
+  var groups = [], byKey = {};
+  lessons.forEach(function(l){
+    var key = l.appendix ? 'appendix' : 'w' + l.week;
+    if (!byKey[key]) { byKey[key] = { label: l.appendix ? 'נספחים' : 'שבוע ' + l.week, appendix: !!l.appendix, week: l.week, items: [] }; groups.push(byKey[key]); }
+    byKey[key].items.push({l:l});
+  });
+  groups.sort(function(a,b){ return (a.appendix - b.appendix) || (a.week - b.week) || 0; });
+  groups.forEach(function(grp){
+    var label = document.createElement('div'); label.className = 'week-label'; label.textContent = grp.label;
+    var ol = document.createElement('ol');
+    grp.items.forEach(function(x){
+      var a = document.createElement('a'); a.href = '#' + x.l.id; a.dataset.id = x.l.id;
+      var n = document.createElement('span'); n.className = 'num'; n.textContent = x.l.id.slice(0, 2).toUpperCase();
+      var t = document.createElement('span'); t.textContent = x.l.title;
+      a.append(n, t);
+      var li = document.createElement('li'); li.append(a); ol.append(li);
+    });
+    list.append(label, ol);
+  });
+
+  function current(){
+    var id = location.hash.slice(1);
+    var i = lessons.findIndex(function(l){ return l.id === id; });
+    if (i >= 0) return i;
+    try { var s = localStorage.getItem('lessons-last'); i = lessons.findIndex(function(l){ return l.id === s; }); } catch (e) {}
+    return i >= 0 ? i : 0;
+  }
+  var glossaryLink = document.getElementById('glossary-link');
+  function setFrame(src){ if (frame.getAttribute('src') !== src) frame.setAttribute('src', src); }
+  function show(){
+    // #glossary or #glossary/<term> opens the command reference, scrolled to that term.
+    var g = /^#glossary(?:\/([\w-]+))?$/.exec(location.hash);
+    if (g) {
+      setFrame('glossary.html' + (g[1] ? '#' + g[1] : ''));
+      document.title = 'מקרא פקודות · שיעורים';
+      glossaryLink.setAttribute('aria-current', 'page');
+      list.querySelectorAll('a').forEach(function(a){ a.removeAttribute('aria-current'); });
+      prev.disabled = next.disabled = true;
+      return;
+    }
+    glossaryLink.removeAttribute('aria-current');
+    if (!lessons.length) return;
+    var i = current(), l = lessons[i];
+    setFrame(l.id + '.html');
+    document.title = l.title + ' · שיעורים';
+    list.querySelectorAll('a').forEach(function(a){
+      if (a.dataset.id === l.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    prev.disabled = i === 0; next.disabled = i === lessons.length - 1;
+    try { localStorage.setItem('lessons-last', l.id); } catch (e) {}
+  }
+  function go(d){ var i = current() + d; if (lessons[i]) location.hash = lessons[i].id; }
+  prev.addEventListener('click', function(){ go(-1); });
+  next.addEventListener('click', function(){ go(1); });
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
+

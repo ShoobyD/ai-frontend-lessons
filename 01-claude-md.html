@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צעד 1 · CLAUDE.md</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main class="lesson" data-lesson="01-claude-md">
+  <a class="back" href="index.html#01-claude-md" id="back" hidden>כל השיעורים</a>
+  <p class="eyebrow">שבוע 1 · צעד 1 · קובצי הוראות</p>
+  <h1>CLAUDE.md: איך קובעים ל-Claude איך לעבוד</h1>
+
+  <h2>הרעיון</h2>
+  <p>Claude לא זוכר כלום בין שיחות. כל מה שצריך להישאר לאורך זמן, כמו כללים, הקשר והעדפות, נכתב לקובצי <code>CLAUDE.md</code>. Claude Code טוען אותם בתחילת כל שיחה.</p>
+
+  <h2>שלוש הרמות העיקריות</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>קובץ</th><th>על מה הוא חל</th><th>ב-git?</th><th>מתי משתמשים</th></tr></thead>
+    <tbody>
+      <tr><td><code>~/.claude/CLAUDE.md</code></td><td>כל הפרויקטים של המשתמש</td><td>לא</td><td>העדפות אישיות שתקפות בכל מקום, למשל סגנון כתיבה, פורמט של הודעות commit או תהליך עבודה קבוע. (<a href="#faq-global">עוד דוגמאות</a>)</td></tr>
+      <tr><td><code>./CLAUDE.md</code> או <code>./.claude/CLAUDE.md</code></td><td>הפרויקט</td><td>כן</td><td>הקשר וכללים שכל מי שעובד על הפרויקט צריך: מבנה, פקודות build ו-test, קונבנציות</td></tr>
+      <tr><td><code>./CLAUDE.local.md</code></td><td>הפרויקט, רק אצל המשתמש הנוכחי</td><td>לא (מוסיפים ל-<code>.gitignore</code>)</td><td>העדפות אישיות לפרויקט שלא שייכות לשאר הצוות. (<a href="#faq-local-name">שם קבוע?</a>)</td></tr>
+    </tbody>
+  </table></div>
+  <p>בנוסף, Claude Code טוען גם קובצי <code>CLAUDE.md</code> מהתיקיות שמעל הפרויקט, ואת <code>.claude/rules/*.md</code>, שהם חוקים בקבצים נפרדים. (<a href="#faq-rules-location">איך מארגנים אותם</a>) חוק אפשר להגביל לנתיבים מסוימים, ואז הוא נטען רק כשעובדים על קבצים שמתאימים להם. (<a href="#faq-path-rules">דוגמה והסבר</a>) קובצי <code>CLAUDE.md</code> בתתי-תיקיות נטענים רק כש-Claude נוגע בקובץ באותה תת-תיקייה.</p>
+
+  <h2>אין דריסה בין הקבצים</h2>
+  <p>כל הקבצים מחוברים יחד להקשר של השיחה, ואף אחד מהם לא דורס אחר. הסדר הוא מהתיקייה העליונה ועד תיקיית העבודה, ו-<code>CLAUDE.local.md</code> מופיע אחרי <code>CLAUDE.md</code> שבאותה תיקייה.</p>
+  <p class="callout">אם שתי הוראות סותרות, Claude עלול לבחור אחת מהן באקראי. לכן לא כותבים הוראות סותרות בין הרמות. <code>CLAUDE.local.md</code> מתאים להוספת העדפות, ולא לביטול הוראות. (<a href="#faq-local-override">פירוט</a>)</p>
+
+  <h2>נקודות חשובות</h2>
+  <ul>
+    <li><b>מתי הקבצים נטענים:</b> בתחילת השיחה. שינוי באמצע שיחה ייכנס לתוקף רק בשיחה הבאה או אחרי <a class="term-link" href="index.html#glossary/clear" target="_top"><code>/clear</code></a>.</li>
+    <li><b><a class="term-link" href="index.html#glossary/memory" target="_top"><code>/memory</code></a>:</b> פותח קובץ הוראות לעריכה, ויוצר אותו אם הוא עוד לא קיים.</li>
+    <li><b><a class="term-link" href="index.html#glossary/context" target="_top"><code>/context all</code></a>:</b> מראה מה נטען בפועל לשיחה, תחת הכותרת <b>Memory files</b>.</li>
+    <li><b>ייבוא:</b> שורה בצורה <a class="term-link" href="index.html#glossary/import" target="_top"><code>@path/to/file.md</code></a> בתוך <code>CLAUDE.md</code> מייבאת קובץ נוסף. הנתיב יחסי לקובץ שמייבא, ואפשר לייבא עד עומק של ארבע רמות. הקובץ המיובא עדיין נטען להקשר, ולכן ייבוא לא חוסך מקום בהקשר.</li>
+    <li><b>ניסוח טוב:</b> הוראה קצרה, בצורת ציווי, שמסבירה גם <i>למה</i>. כש-Claude מבין את הסיבה, הוא מיישם את הכלל נכון גם במקרים שלא נכתבו במפורש.</li>
+  </ul>
+  <p class="callout"><b>הוראה מול כלי:</b> <code>CLAUDE.md</code> הוא הקשר ולא הגדרה שנאכפת, ולכן Claude עלול לפספס הוראה. כלל שחייב להתקיים תמיד, כמו הרצת lint אחרי כל עריכה, שייך ל-hook, שרץ באופן דטרמיניסטי. hooks הם נושא של שיעור בהמשך.</p>
+
+  <h2>התרגיל</h2>
+  <p>מגדירים ל-Claude את אופן העבודה בפרויקט מסוים. בדוגמה כאן Claude משמש כמדריך: הוא מסביר ומכוון, והמשתמש מבצע בעצמו.</p>
+  <ul class="steps" id="steps">
+    <li><label><input type="checkbox" id="s1"><span>מוסיפים ל-<code>CLAUDE.md</code> של הפרויקט סעיף <code>## Working mode</code> עם 3–5 כללים, למשל: Claude מדריך והמשתמש מבצע; Claude לא משנה קבצים בלי בקשה מפורשת; כל צעד כולל מה ללמוד, מה לעשות ואיך לבדוק; צעד אחד בכל פעם. מוסיפים גם משפט שמסביר למה.</span></label></li>
+    <li><label><input type="checkbox" id="s2"><span>עוברים על ההוראות הקיימות בקובץ, וגם בקובץ הגלובלי, ומוודאים שאין סתירה ביניהן לבין הסעיף החדש. (<a href="#faq-local-override">למה סתירה היא בעיה</a>)</span></label></li>
+    <li><label><input type="checkbox" id="s3"><span>מריצים <a class="term-link" href="index.html#glossary/context" target="_top"><code>/context all</code></a> ומוודאים שהקובץ מופיע תחת <b>Memory files</b>.</span></label></li>
+    <li><label><input type="checkbox" id="s4"><span>בדיקה: פותחים שיחה חדשה, או עושים <a class="term-link" href="index.html#glossary/clear" target="_top"><code>/clear</code></a>, ושואלים "איך אתה עובד איתי בפרויקט הזה?". התשובה צריכה לשקף את הכללים שנכתבו.</span></label></li>
+  </ul>
+  <p class="progress-note" id="progress"></p>
+
+  <h2>שאלה למחשבה</h2>
+  <p>למה כלל כמו "Claude מדריך ולא מבצע" שייך ל-<code>CLAUDE.md</code> של הפרויקט ולא לקובץ הגלובלי? ומתי עדיף לשים אותו ב-<code>CLAUDE.local.md</code>?</p>
+  <details class="answer">
+    <summary>תשובה מוצעת (כדאי לנסות לענות לבד קודם)</summary>
+    <p><b>לא גלובלי:</b> ברוב הפרויקטים רוצים ש-Claude יבצע ולא רק ידריך. כלל גלובלי היה הופך אותו למורה בכל מקום.</p>
+    <p><b>מתי <code>CLAUDE.local.md</code>:</b> כשהפרויקט משותף או ציבורי והכלל הוא העדפה אישית. מי שמשכפל את הריפו לא צריך לקבל את מצב ה"מורה".</p>
+  </details>
+
+  <h2>שאלות נפוצות</h2>
+  <details class="answer" id="faq-global">
+    <summary>איזה סוג הוראות שייך לקובץ הגלובלי?</summary>
+    <p>הוראות שנכונות לכל הפרויקטים של המשתמש, בלי קשר לטכנולוגיה. למשל: לפרק עבודה גדולה לצעדים קטנים, לא להתחיל לבצע בלי אישור, לעצור אחרי כל צעד לבדיקה, ולהציע כותרת commit בפורמט קבוע.</p>
+  </details>
+  <details class="answer" id="faq-local-name">
+    <summary>האם <code>CLAUDE.local.md</code> הוא שם קבוע?</summary>
+    <p>כן. Claude Code מזהה את השם וטוען את הקובץ אוטומטית, יחד עם <code>CLAUDE.md</code>. הוא יושב בשורש הפרויקט, ומוסיפים אותו ל-<code>.gitignore</code>.</p>
+  </details>
+  <details class="answer" id="faq-local-override">
+    <summary>האם <code>CLAUDE.local.md</code> גובר על <code>CLAUDE.md</code> של הפרויקט?</summary>
+    <p>לא. שני הקבצים נטענים יחד, ו-<code>CLAUDE.local.md</code> פשוט מופיע אחריו בהקשר. בסתירה ביניהם אין מנצח ידוע מראש, ולכן לא כותבים הוראות סותרות.</p>
+  </details>
+
+  <details class="answer" id="faq-path-rules">
+    <summary>מה זה חוק שמוגבל לנתיבים (path-scoped rule)?</summary>
+    <p>קובץ ב-<code>.claude/rules/</code> שמתחיל בשדה <code>paths</code> עם תבניות glob. חוק כזה לא נטען בתחילת השיחה. הוא נטען רק כש-Claude קורא, כותב או עורך קובץ שמתאים לאחת התבניות. חוק בלי <code>paths</code> נטען בתחילת השיחה, כמו <code>CLAUDE.md</code>.</p>
+    <p>דוגמה: <code>.claude/rules/components.md</code></p>
+<pre dir="ltr"><code>---
+paths:
+  - "src/components/**/*.tsx"
+---
+
+# React components
+- One component per file, named export only.
+- Props get an explicit TypeScript interface.
+- Every component has a matching *.test.tsx file.</code></pre>
+    <p>כשעובדים על <code>src/components/Button.tsx</code> החוק נכנס להקשר. כשעובדים על סקריפט build הוא לא נטען בכלל.</p>
+    <p><b>למה זה טוב:</b></p>
+    <ul>
+      <li>ההקשר נשאר נקי. חוקי React לא תופסים מקום כשעובדים על ה-backend.</li>
+      <li>החוק מופיע בדיוק כשהוא רלוונטי, ולכן יש פחות סיכוי ש-Claude יפספס אותו.</li>
+      <li>אפשר לפצל <code>CLAUDE.md</code> ארוך לקבצים לפי נושא, למשל <code>testing.md</code> ו-<code>api-design.md</code>, ולארגן אותם בתתי-תיקיות.</li>
+    </ul>
+    <p><b>תבניות glob:</b> <code>**/*.ts</code> הוא כל קובץ <code>.ts</code> בכל עומק. <code>src/components/*.tsx</code> הוא רק קבצים שנמצאים ישירות בתיקייה. <code>src/**/*.{ts,tsx}</code> הוא שתי סיומות בבת אחת. התבניות יחסיות לתיקייה שמכילה את <code>.claude</code>.</p>
+    <p>אם ה-YAML בראש הקובץ שבור, Claude Code מתעלם מ-<code>paths</code> וטוען את החוק תמיד. <a class="term-link" href="index.html#glossary/debug" target="_top"><code>claude --debug</code></a> מראה את שגיאת הפענוח.</p>
+  </details>
+
+  <details class="answer" id="faq-rules-location">
+    <summary>המיקום של קובץ החוק משנה משהו, או רק התבניות שבתוכו?</summary>
+    <p><b>בתוך <code>.claude/rules/</code>, המיקום לא משנה.</b> Claude Code סורק את התיקייה לעומק, ותתי-תיקיות כמו <code>frontend/</code> משמשות רק לסדר. לא שם הקובץ ולא התיקייה שלו קובעים מתי החוק נטען. זה נקבע רק לפי <code>paths</code>: חוק בלי <code>paths</code> נטען בתחילת השיחה, וחוק עם <code>paths</code> נטען כשעובדים על קובץ שמתאים לתבנית.</p>
+    <p><b>מה כן משנה הוא איפה נמצאת תיקיית <code>.claude</code> עצמה.</b> היא קובעת למה התבניות יחסיות:</p>
+    <ul>
+      <li><b>חוקי פרויקט:</b> התבניות יחסיות לתיקייה שמכילה את <code>.claude</code>, כלומר שורש הפרויקט. גם חוק שנמצא ב-<code>.claude/rules/frontend/react.md</code> כותב <code>src/components/**</code> ולא נתיב יחסי לתיקייה <code>frontend/</code>.</li>
+      <li><b>חוקי משתמש</b> (<code>~/.claude/rules/</code>): חלים על כל הפרויקטים. התבניות שלהם יחסיות לתיקיית העבודה של השיחה, כך ש-<code>**/*.tsx</code> יתאים בכל פרויקט.</li>
+      <li><b>מונוריפו:</b> אפשר לשים <code>.claude/rules/</code> גם בתת-פרויקט, למשל <code>packages/web/.claude/rules/</code>. החוקים האלה נטענים לפי הצורך, והתבניות שלהם יחסיות ל-<code>packages/web/</code>.</li>
+    </ul>
+    <p>חוקי משתמש נטענים לפני חוקי פרויקט. גם כאן אין דריסה: אם יש סתירה, Claude עלול לבחור אחד מהם באופן שרירותי.</p>
+    <p><b>הקונבנציה המקובלת</b>, לפי התיעוד הרשמי:</p>
+    <ul>
+      <li>נושא אחד לכל קובץ, עם שם שמתאר אותו: <code>code-style.md</code>, <code>testing.md</code>, <code>security.md</code>.</li>
+      <li>תתי-תיקיות לפי תחום כשיש הרבה חוקים: <code>frontend/</code>, <code>backend/</code>.</li>
+      <li>העדפות אישיות שחלות בכל מקום הולכות ל-<code>~/.claude/rules/</code>. חוקים של הפרויקט הולכים ל-<code>.claude/rules/</code> של הפרויקט, שנכנס ל-git ומשותף לכל מי שעובד עליו.</li>
+      <li>אפשר לשתף סט חוקים בין פרויקטים בעזרת symlink לתוך <code>.claude/rules/</code>. כשהיעד נמצא מחוץ לתיקיית העבודה, Claude Code מבקש אישור לפני שהוא טוען את החוקים.</li>
+    </ul>
+<pre><code>.claude/
+├── CLAUDE.md
+└── rules/
+    ├── code-style.md        # בלי paths: נטען תמיד
+    ├── testing.md           # paths: "**/*.test.tsx"
+    └── frontend/
+        ├── components.md    # paths: "src/components/**/*.tsx"
+        └── styles.md        # paths: "**/*.{css,scss}"</code></pre>
+  </details>
+
+  <h2>קריאה</h2>
+  <ul><li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">התיעוד הרשמי: Manage Claude's memory</a></li></ul>
+</main>
+<script>
+(function(){
+  if (window.top === window) document.getElementById('back').hidden = false;
+  var key = 'lesson-' + document.querySelector('main').dataset.lesson;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#steps input'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  function update(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    document.getElementById('progress').textContent = done === boxes.length ? 'כל הצעדים הושלמו.' : done + ' מתוך ' + boxes.length + ' צעדים';
+  }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', function(){
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  update();
+  // Open a FAQ entry when a link points at it.
+  function openTarget(){ var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({block: "start"}); } }
+  window.addEventListener("hashchange", openTarget);
+  // Same link clicked again after closing the entry: the hash does not change, so open it here too.
+  document.addEventListener("click", function(e){ if (e.target.closest("a[href^=\"#faq-\"]")) setTimeout(openTarget); });
+  openTarget();
+})();
+</script>
+</body>
+</html>
+

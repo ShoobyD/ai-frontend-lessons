@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מקרא פקודות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main class="lesson glossary">
+  <a class="back" href="index.html#glossary" id="back" hidden>כל השיעורים</a>
+  <p class="eyebrow">מקרא</p>
+  <h1>מקרא פקודות</h1>
+  <p>כל פקודה שמופיעה בשיעורים, עם מה שהיא עושה ואיך משתמשים בה. מכל רשומה יש קישור לשיעור שבו היא נלמדת.</p>
+
+  <label class="filter">
+    <span>סינון</span>
+    <input type="search" id="filter" placeholder="למשל context או הקשר" autocomplete="off">
+  </label>
+  <p class="progress-note" id="empty" hidden>אין פקודה שמתאימה לסינון.</p>
+
+  <section class="group" aria-labelledby="g-slash">
+    <h2 id="g-slash">פקודות בתוך שיחה</h2>
+    <p class="group-note">מקלידים אותן בשורת הקלט של Claude Code, בתחילת ההודעה.</p>
+
+    <article class="term" id="clear">
+      <h3><code>/clear</code></h3>
+      <p>מתחיל שיחה חדשה עם הקשר ריק. ההיסטוריה של השיחה הקודמת נעלמת מההקשר, אבל קובצי ההוראות (<code>CLAUDE.md</code> וחוקים) נשארים. השיחה הקודמת עדיין זמינה דרך <code>/resume</code>.</p>
+      <p><b>מתי משתמשים:</b> כשעוברים למשימה חדשה, וכשמשנים קובץ הוראות באמצע שיחה ורוצים שהשינוי ייכנס לתוקף.</p>
+      <pre><code>/clear
+/clear refactor-header     # נותן שם לשיחה הקודמת, כדי למצוא אותה ב-/resume</code></pre>
+      <p class="meta">שמות נוספים: <code>/reset</code>, <code>/new</code> · נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
+    </article>
+
+    <article class="term" id="memory">
+      <h3><code>/memory</code></h3>
+      <p>פותח לעריכה את קובצי ההוראות (<code>CLAUDE.md</code> ברמת המשתמש, הפרויקט וכו׳), ויוצר קובץ אם הוא עוד לא קיים. מאותו מסך אפשר גם להפעיל או לכבות את הזיכרון האוטומטי ולראות את הרשומות שלו.</p>
+      <p><b>מתי משתמשים:</b> כשרוצים לראות אילו קובצי הוראות קיימים, או לערוך אחד מהם בלי לחפש את הנתיב.</p>
+      <pre><code>/memory</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
+    </article>
+
+    <article class="term" id="context">
+      <h3><code>/context</code></h3>
+      <p>מציג כמה מקום תופס כל חלק בהקשר של השיחה: הנחיות המערכת, כלים, קובצי הוראות והודעות. התצוגה היא רשת צבעונית, ומתחתיה הצעות לחיסכון במקום.</p>
+      <p><b>מתי משתמשים:</b> כדי לוודא שקובץ הוראות באמת נטען (מופיע תחת <b>Memory files</b>), וכדי להבין למה ההקשר מתמלא מהר.</p>
+      <pre><code>/context
+/context all     # מציג את הפירוט המלא של כל פריט</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
+    </article>
+  </section>
+
+  <section class="group" aria-labelledby="g-cli">
+    <h2 id="g-cli">דגלים בהפעלה</h2>
+    <p class="group-note">מוסיפים אותם לפקודה <code>claude</code> בטרמינל, כשפותחים את Claude Code.</p>
+
+    <article class="term" id="debug">
+      <h3><code>claude --debug</code></h3>
+      <p>מפעיל מצב דיבוג, שכותב לוג מפורט של מה ש-Claude Code עושה מאחורי הקלעים: טעינת קבצים, חיבור לשרתי MCP, הרצת hooks ועוד. אפשר לסנן לפי קטגוריות.</p>
+      <p><b>מתי משתמשים:</b> כשמשהו לא נטען כמו שציפינו. למשל, חוק עם <code>paths</code> שנטען תמיד בגלל YAML שבור: הלוג מראה את שגיאת הפענוח.</p>
+      <pre><code>claude --debug
+claude --debug='mcp,startup'         # רק הקטגוריות האלה
+claude --debug='!mcp'                # הכול חוץ מ-mcp
+claude --debug-file ./debug.log      # כותב את הלוג לקובץ, ומפעיל דיבוג</code></pre>
+      <p>הסינון עובד רק בצורה עם <code>=</code>. בתוך שיחה שכבר רצה, <code>/debug</code> מפעיל לוג דיבוג מאותו רגע.</p>
+      <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
+    </article>
+  </section>
+
+  <section class="group" aria-labelledby="g-syntax">
+    <h2 id="g-syntax">תחביר בקובצי הוראות</h2>
+    <p class="group-note">כותבים אותו בתוך <code>CLAUDE.md</code> או בקובץ חוק.</p>
+
+    <article class="term" id="import">
+      <h3><code>@path/to/file.md</code></h3>
+      <p>מייבא קובץ נוסף לתוך קובץ ההוראות. התוכן שלו נטען להקשר כאילו נכתב במקום הזה.</p>
+      <ul>
+        <li>נתיב יחסי מתפרש ביחס לקובץ שמייבא, לא לתיקיית העבודה. אפשר גם נתיב מוחלט או <code>~</code>.</li>
+        <li>קובץ מיובא יכול לייבא קבצים בעצמו, עד ארבע רמות.</li>
+        <li>ייבוא לא חוסך מקום בהקשר: הקובץ המיובא נטען במלואו.</li>
+        <li>בפעם הראשונה שיש ייבוא של קובץ מחוץ לתיקיית העבודה, Claude Code מבקש אישור.</li>
+        <li><code>@</code> בתוך backticks או בלוק קוד לא נחשב לייבוא.</li>
+      </ul>
+      <pre><code>See @README.md for the project overview.
+- Git workflow: @docs/git-instructions.md
+- Personal notes: @~/.claude/my-project-instructions.md</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
+    </article>
+  </section>
+
+  <section class="group" aria-labelledby="g-git">
+    <h2 id="g-git">Git ו-GitHub CLI</h2>
+    <p class="group-note">פקודות טרמינל. <code>git</code> מנהל את ההיסטוריה המקומית, ו-<code>gh</code> מדבר עם GitHub.</p>
+
+    <article class="term" id="git-init">
+      <h3><code>git init</code></h3>
+      <p>הופך את התיקייה הנוכחית לריפו git: יוצר בה תיקייה נסתרת <code>.git</code> שבה נשמרת ההיסטוריה.</p>
+      <pre><code>git init                 # שם הענף לפי init.defaultBranch
+git init -b &lt;branch&gt;     # עם שם ענף מפורש</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+
+    <article class="term" id="git-config">
+      <h3><code>git config</code></h3>
+      <p>קורא או משנה הגדרות של git. בלי דגל, ההגדרה חלה על הריפו הנוכחי בלבד. עם <code>--global</code> היא חלה על כל הריפוזיטוריז של המשתמש.</p>
+      <pre><code>git config user.email                     # מציג את הכתובת שתיכנס ל-commits
+git config user.email "123+me@users.noreply.github.com"
+git config --global init.defaultBranch &lt;branch&gt;   # שם ברירת המחדל לריפוזיטוריז חדשים</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+
+    <article class="term" id="git-add">
+      <h3><code>git add</code></h3>
+      <p>מסמן שינויים שייכנסו ל-commit הבא (staging). <code>git status</code> מראה מה מסומן ומה לא.</p>
+      <pre><code>git status
+git add .              # כל השינויים בתיקייה
+git add index.html     # קובץ אחד</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+
+    <article class="term" id="git-commit">
+      <h3><code>git commit</code></h3>
+      <p>שומר את השינויים המסומנים כנקודה בהיסטוריה, עם הודעה שמתארת אותם.</p>
+      <pre><code>git commit -m "Add glossary page"</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+
+    <article class="term" id="git-push">
+      <h3><code>git push</code></h3>
+      <p>שולח את ה-commits המקומיים לריפו המרוחק. בריפו שמחובר ל-GitHub Pages, ה-push הוא גם הפרסום.</p>
+      <pre><code>git push</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+
+    <article class="term" id="gh-repo-create">
+      <h3><code>gh repo create</code></h3>
+      <p>יוצר ריפו חדש ב-GitHub. עם <code>--source</code> הוא מחבר אליו תיקייה קיימת, ועם <code>--push</code> גם דוחף אליו את ה-commits.</p>
+      <pre><code>gh repo create my-site --public --source=. --push
+gh repo create my-site --private --source=. --push</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+
+    <article class="term" id="gh-api">
+      <h3><code>gh api</code></h3>
+      <p>שולח בקשה ל-REST API של GitHub עם ההרשאות של המשתמש המחובר. בתוך ריפו, <code>{owner}</code> ו-<code>{repo}</code> מוחלפים אוטומטית בערכים שלו. <code>-f</code> מוסיף שדה לבקשה, ו-<code>--jq</code> שולף חלק מהתשובה.</p>
+      <pre><code>gh api user --jq .id
+gh api repos/{owner}/{repo}/pages -X POST -f "source[branch]=&lt;branch&gt;" -f "source[path]=/"
+gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+  </section>
+
+  <section class="group" aria-labelledby="g-shell">
+    <h2 id="g-shell">טרמינל</h2>
+    <p class="group-note">פקודות כלליות של מעטפת הפקודות. התחביר תלוי במעטפת: Bash (כולל Git Bash, macOS ו-Linux) או PowerShell.</p>
+
+    <article class="term" id="touch">
+      <h3><code>touch</code></h3>
+      <p>יוצר קובץ ריק אם הוא לא קיים. אם הוא קיים, רק מעדכן את זמן השינוי שלו בלי לגעת בתוכן.</p>
+      <pre><code>touch .nojekyll                # Bash
+New-Item .nojekyll             # PowerShell (נכשל אם הקובץ כבר קיים)
+type nul &gt; .nojekyll          # cmd</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+  </section>
+
+  <h2>קריאה</h2>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">התיעוד הרשמי: כל הפקודות</a></li>
+    <li><a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener">התיעוד הרשמי: דגלי CLI</a></li>
+    <li><a href="https://cli.github.com/manual/" target="_blank" rel="noopener">המדריך של gh</a></li>
+  </ul>
+</main>
+<script>
+(function(){
+  if (window.top === window) document.getElementById('back').hidden = false;
+  var input = document.getElementById('filter'), empty = document.getElementById('empty');
+  var terms = Array.prototype.slice.call(document.querySelectorAll('.term'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase(), any = false;
+    terms.forEach(function(t){
+      var hit = !q || t.textContent.toLowerCase().indexOf(q) >= 0;
+      t.hidden = !hit; if (hit) any = true;
+    });
+    groups.forEach(function(g){ g.hidden = !g.querySelector('.term:not([hidden])'); });
+    empty.hidden = any;
+  });
+})();
+</script>
+</body>
+</html>
+

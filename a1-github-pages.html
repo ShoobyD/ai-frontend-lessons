@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נספח A1&rlm; · GitHub Pages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main class="lesson" data-lesson="a1-github-pages">
+  <a class="back" href="index.html#a1-github-pages" id="back" hidden>כל השיעורים</a>
+  <p class="eyebrow">נספח A1 · כלים · פרסום</p>
+  <h1>GitHub Pages: פרסום אתר סטטי מריפו נפרד</h1>
+
+  <h2>הרעיון</h2>
+  <p>אתר סטטי הוא אתר שכולו קבצים מוכנים: HTML,&rlm; CSS ו-JS, בלי שרת שמריץ קוד. אתר כזה לא צריך מחשב שרץ בבית או tunnel. מספיק לשים את הקבצים בריפו ב-GitHub ולהפעיל את GitHub Pages, ו-GitHub מגיש אותם בכתובת קבועה:</p>
+  <pre><code>https://&lt;user&gt;.github.io/&lt;repo&gt;/</code></pre>
+  <p>מכאן והלאה, כל <code>push</code> לענף שנבחר מעדכן את האתר תוך דקה בערך.</p>
+
+  <h2>לפני שמפרסמים: מה נחשף</h2>
+  <p>בתוכנית החינמית של GitHub, האתר תמיד ציבורי, והריפו שממנו הוא נבנה חייב להיות ציבורי. (<a href="#faq-cloudflare">ואם צריך אתר פרטי?</a>) לכן כדאי לבדוק שלושה דברים:</p>
+  <ul>
+    <li><b>התוכן:</b> כל קובץ בריפו גלוי לכולם, לא רק הדפים. אם התיקייה נמצאת בתוך פרויקט שיש בו גם קבצים פרטיים, מפרסמים רק אותה, בריפו נפרד. (<a href="#faq-nested">ריפו בתוך פרויקט</a>)</li>
+    <li><b>ההיסטוריה:</b> קובץ שנכנס ל-commit נשאר בהיסטוריה גם אחרי שמוחקים אותו. בודקים לפני ה-commit הראשון, לא אחריו. (<a href="#faq-email-fix">למה אי אפשר פשוט לתקן אחר כך</a>)</li>
+    <li><b>כתובת המייל:</b> כל commit נושא את כתובת המייל שמוגדרת ב-git, ובריפו ציבורי כל אחד יכול לראות אותה. מי שמעדיף לא לחשוף אותה יכול להשתמש בכתובת noreply של GitHub, שצריך להגדיר לפני ה-commit הראשון. (<a href="#faq-email">מתי זה משנה ואיך מגדירים</a>)</li>
+  </ul>
+  <p class="callout"><b>למה ריפו נפרד:</b> ריפו ציבורי שמכיל רק את מה שמיועד לפרסום הוא הדרך הפשוטה ביותר לוודא שלא דולף משהו. ריפו פרטי אחד עם workflow שמפרסם רק תיקייה אחת גם עובד, אבל דורש תוכנית בתשלום וקל יותר לטעות בו.</p>
+
+  <h2>איך זה עובד</h2>
+  <ol>
+    <li><a class="term-link" href="index.html#glossary/git-init" target="_top"><code>git init</code></a> הופך את התיקייה לריפו מקומי.</li>
+    <li><a class="term-link" href="index.html#glossary/git-add" target="_top"><code>git add</code></a> ו-<a class="term-link" href="index.html#glossary/git-commit" target="_top"><code>git commit</code></a> שומרים את מצב הקבצים בהיסטוריה המקומית.</li>
+    <li><a class="term-link" href="index.html#glossary/gh-repo-create" target="_top"><code>gh repo create</code></a> יוצר ריפו ב-GitHub, מחבר אותו לתיקייה ודוחף אליו את ה-commits.</li>
+    <li><a class="term-link" href="index.html#glossary/gh-api" target="_top"><code>gh api</code></a> מפעיל את GitHub Pages על הענף. אפשר גם להפעיל מהאתר: Settings&rlm; ← &rlm;Pages.</li>
+    <li>אחר כך, כל <a class="term-link" href="index.html#glossary/git-push" target="_top"><code>git push</code></a> מעדכן את האתר.</li>
+  </ol>
+  <p><b>הקובץ <code>.nojekyll</code>:</b> כברירת מחדל GitHub Pages מעביר את הקבצים דרך Jekyll, מחולל אתרים שמתעלם למשל מקבצים ותיקיות שמתחילים בקו תחתון. באתר שכבר כתוב ב-HTML אין בזה צורך. קובץ ריק בשם <code>.nojekyll</code> בשורש הריפו מדלג על השלב הזה, ומונע הפתעות.</p>
+
+  <h2>התרגיל</h2>
+  <p>מפרסמים תיקייה של אתר סטטי בריפו ציבורי חדש. בדוגמאות שם הריפו הוא <code>my-site</code>. מריצים את הפקודות מתוך התיקייה של האתר.</p>
+  <ul class="steps" id="steps">
+    <li><label><input type="checkbox" id="s1"><span>עוברים על כל הקבצים בתיקייה ומוודאים שאין בהם שום דבר פרטי: שמות, נתונים, מפתחות או הערות אישיות. ב-<code>index.html</code> בשורש התיקייה נמצא דף הבית.</span></label></li>
+    <li><label><input type="checkbox" id="s2"><span>בוחרים שם לענף הראשי ויוצרים ריפו מקומי: <code>git init -b &lt;branch&gt;</code>. אותו שם ישמש בהפעלת Pages. (<a href="#faq-branch">איך בוחרים שם, ומתי מספיק <code>git init</code></a>)</span></label></li>
+    <li><label><input type="checkbox" id="s4"><span>יוצרים קובץ ריק בשם <code>.nojekyll</code> בשורש התיקייה, למשל עם <a class="term-link" href="index.html#glossary/touch" target="_top"><code>touch .nojekyll</code></a>.</span></label></li>
+    <li><label><input type="checkbox" id="s5"><span>מריצים <code>git status</code> ובודקים שרשימת הקבצים היא בדיוק מה שאמור להתפרסם. אחר כך: <code>git add .</code> ו-<code>git commit -m "Initial site"</code>.</span></label></li>
+    <li><label><input type="checkbox" id="s6"><span>יוצרים את הריפו ב-GitHub ודוחפים אליו: <code>gh repo create my-site --public --source=. --push</code></span></label></li>
+    <li><label><input type="checkbox" id="s7"><span>מפעילים את GitHub Pages מהענף שנבחר ביצירת הריפו, משורש הריפו: <code>gh api repos/{owner}/{repo}/pages -X POST -f "source[branch]=&lt;branch&gt;" -f "source[path]=/"</code></span></label></li>
+    <li><label><input type="checkbox" id="s8"><span>בדיקה: אחרי דקה בערך, <code>gh api repos/{owner}/{repo}/pages --jq .status</code> צריך להחזיר <code>built</code>. פותחים את הכתובת בדפדפן ובטלפון.</span></label></li>
+    <li><label><input type="checkbox" id="s9"><span>בדיקת עדכון: משנים משהו קטן, עושים commit ו-<code>git push</code>, ומוודאים שהשינוי מופיע באתר.</span></label></li>
+  </ul>
+  <p class="progress-note" id="progress"></p>
+
+  <h2>שאלה למחשבה</h2>
+  <p>האתר עובד מקומית, אבל ב-GitHub Pages הדפים נטענים בלי עיצוב. מה הסיבה הסבירה ביותר?</p>
+  <details class="answer">
+    <summary>תשובה מוצעת</summary>
+    <p>כמעט תמיד נתיב מוחלט. אתר של ריפו לא יושב בשורש הדומיין אלא תחת <code>/&lt;repo&gt;/</code>, ולכן <code>href="/lesson.css"</code> מחפש את הקובץ ב-<code>&lt;user&gt;.github.io/lesson.css</code>, שם הוא לא קיים. נתיב יחסי, כמו <code>href="lesson.css"</code>, עובד גם מקומית וגם ב-Pages. סיבה נוספת אפשרית היא הבדל באותיות גדולות וקטנות בשם הקובץ: Windows מתעלם מההבדל, והשרת של GitHub לא.</p>
+  </details>
+
+  <h2>שאלות נפוצות</h2>
+  <details class="answer" id="faq-branch">
+    <summary>איך נקבע שם הענף הראשי, ומתי מספיק <code>git init</code>?</summary>
+    <p><b>השם הוא בחירה.</b> <code>main</code> הוא ברירת המחדל של GitHub היום, ו-<code>master</code> הוא השם הוותיק. GitHub Pages עובד עם כל שם, כל עוד הענף שדוחפים אליו הוא הענף שממנו Pages מפרסם.</p>
+    <p><b>בלי <code>-b</code></b>, git לוקח את השם מההגדרה <code>init.defaultBranch</code>. היא יכולה להגיע מההגדרות הגלובליות של המשתמש, או מהגדרות המערכת, שחלק מתוכנות ההתקנה כותבות (למשל Git for Windows, ששואל על כך בהתקנה). אם היא לא מוגדרת בשום מקום, git משתמש בשם המובנה שלו: <code>master</code> בגרסאות הנוכחיות, ו-<code>main</code> ב-Git 3.0, לפי התוכנית.</p>
+    <p><b>בודקים מה בתוקף</b>, ומאיזה קובץ הוא מגיע:</p>
+<pre><code>git config --show-origin init.defaultBranch</code></pre>
+    <p>אם הערך הוא השם הרצוי, מספיק <code>git init</code>. אחרת, <code>-b</code> קובע את השם בלי תלות בהגדרות המחשב.</p>
+  </details>
+  <details class="answer" id="faq-nested">
+    <summary>התיקייה נמצאת בתוך פרויקט אחר. זו בעיה?</summary>
+    <p>לא, אבל צריך לדעת שנוצר ריפו בתוך תיקייה. אם הפרויקט החיצוני יהפוך בעתיד לריפו בעצמו, מוסיפים את התיקייה ל-<code>.gitignore</code> שלו, כדי שכל ריפו ינהל רק את הקבצים שלו. האפשרות השנייה היא להעביר את התיקייה למקום משלה.</p>
+  </details>
+  <details class="answer" id="faq-cloudflare">
+    <summary>מה ההבדל בין GitHub Pages ל-Cloudflare Pages?</summary>
+    <p>שניהם מגישים אתרים סטטיים בחינם. ב-GitHub Pages בתוכנית החינמית האתר והריפו ציבוריים, והפרסום עובר דרך git.&rlm; Cloudflare Pages לא מחייב ריפו, מאפשר להעלות תיקייה ישירות, נותן כתובת תצוגה מקדימה לכל פרסום, ויודע להגביל גישה בעזרת Cloudflare Access. כשהתוכן ממילא ציבורי, GitHub Pages פשוט יותר ומחובר לפרופיל ה-GitHub.</p>
+  </details>
+  <details class="answer" id="faq-email">
+    <summary>איזו כתובת מייל נכנסת ל-commit, ומה זו כתובת noreply?</summary>
+    <p>כל commit שומר שם וכתובת מייל של מי שכתב אותו. git לוקח אותם מההגדרות <code>user.name</code> ו-<code>user.email</code> במחשב שבו נוצר ה-commit, ולא מחשבון ה-GitHub. אפשר לראות אותם עם <code>git log</code>, ובכל commit בריפו ציבורי גם דרך האתר. לכן כל כתובת שמוגדרת שם הופכת לציבורית ברגע שה-commit נדחף לריפו ציבורי.</p>
+    <p><b>דוגמה:</b> GitHub מציג כל commit בכתובת בצורה <code>github.com/&lt;user&gt;/&lt;repo&gt;/commit/&lt;sha&gt;</code>. מי שמוסיף <code>.patch</code> לסוף הכתובת מקבל את ה-commit כקובץ טקסט, ובראש הקובץ מופיעות השורות <code>From: Name &lt;email@example.com&gt;</code> ו-<code>Date</code>. לא צריך הרשאה או חשבון כדי לראות אותן.</p>
+    <p>GitHub מקשר commit לחשבון לפי כתובת המייל: אם הכתובת שייכת לחשבון, ה-commit מופיע עם תמונת הפרופיל ונספר בגרף התרומות.</p>
+    <p><b>כתובת noreply</b> היא כתובת חלופית ש-GitHub נותן לכל משתמש, בצורה <code>&lt;id&gt;+&lt;user&gt;@users.noreply.github.com</code>. היא משויכת לחשבון, ולכן ה-commits עדיין מקושרים אליו, אבל היא לא חושפת את הכתובת האמיתית. היא גם לא מקבלת דואר: מה שנשלח אליה לא מגיע לשום מקום, ומכאן השם.</p>
+    <p>בהגדרות החשבון, תחת Settings&rlm; ← &rlm;Emails, יש שתי אפשרויות קשורות: <b>Keep my email addresses private</b>, שגורמת לפעולות שנעשות דרך אתר GitHub להשתמש בכתובת ה-noreply, ו-<b>Block command line pushes that expose my email</b>, שחוסמת push של commits שמכילים את הכתובת הפרטית.</p>
+    <p><b>מתי זה משנה:</b> אם הכתובת האמיתית כבר מופיעה ב-commits של ריפוזיטוריז ציבוריים אחרים, היא כבר חשופה, וכתובת noreply בריפו אחד חדש כמעט לא מסתירה דבר. noreply שווה משהו בעיקר כבחירה עקבית מכאן והלאה, בהגדרה גלובלית. מצד שני, כתובת גלויה מאפשרת לאנשים ליצור קשר, ויש מי שמעדיף אותה. זו החלטה אישית.</p>
+    <p><b>איך מגדירים:</b> מוצאים את המספר המזהה של המשתמש, ומגדירים את הכתובת לריפו הנוכחי, או עם <code>--global</code> לכל הריפוזיטוריז:</p>
+<pre><code>gh api user --jq .id
+git config user.email "&lt;id&gt;+&lt;user&gt;@users.noreply.github.com"
+git config user.email     # בדיקה</code></pre>
+  </details>
+  <details class="answer" id="faq-email-fix">
+    <summary>אפשר לשנות כתובת מייל של commits שכבר נדחפו?</summary>
+    <p>רק על ידי שכתוב ההיסטוריה ו-push בכוח, ואין ערובה שאף אחד לא שמר עותק בינתיים. לכן מגדירים את הכתובת לפני ה-commit הראשון.</p>
+  </details>
+
+  <h2>קריאה</h2>
+  <ul>
+    <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">התיעוד הרשמי: What is GitHub Pages?</a></li>
+    <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">התיעוד הרשמי: בחירת מקור לפרסום</a></li>
+    <li><a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address" target="_blank" rel="noopener">התיעוד הרשמי: כתובת המייל של commits</a></li>
+    <li><a href="https://cli.github.com/manual/gh_repo_create" target="_blank" rel="noopener">המדריך של gh:&rlm; gh repo create</a></li>
+  </ul>
+</main>
+<script>
+(function(){
+  if (window.top === window) document.getElementById('back').hidden = false;
+  var key = 'lesson-' + document.querySelector('main').dataset.lesson;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#steps input'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  function update(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    document.getElementById('progress').textContent = done === boxes.length ? 'כל הצעדים הושלמו.' : done + ' מתוך ' + boxes.length + ' צעדים';
+  }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', function(){
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  update();
+  // Open a FAQ entry when a link points at it.
+  function openTarget(){ var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({block: "start"}); } }
+  window.addEventListener("hashchange", openTarget);
+  // Same link clicked again after closing the entry: the hash does not change, so open it here too.
+  document.addEventListener("click", function(e){ if (e.target.closest("a[href^=\"#faq-\"]")) setTimeout(openTarget); });
+  openTarget();
+})();
+</script>
+</body>
+</html>
+
