@@ -139,7 +139,18 @@ git add index.html     # קובץ אחד</code></pre>
       <h3><code>gh repo create</code></h3>
       <p>יוצר ריפו חדש ב-GitHub. עם <code>--source</code> הוא מחבר אליו תיקייה קיימת, ועם <code>--push</code> גם דוחף אליו את ה-commits.</p>
       <pre><code>gh repo create my-site --public --source=. --push
-gh repo create my-site --private --source=. --push</code></pre>
+gh repo create my-site --private --source=. --push
+gh repo create my-site --public --source=. --push --description "..." --homepage "https://..."</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+
+    <article class="term" id="gh-repo-edit">
+      <h3><code>gh repo edit</code></h3>
+      <p>משנה הגדרות של ריפו קיים: תיאור, כתובת אתר, topics, נראות ועוד. בתוך תיקייה של ריפו הוא פועל על אותו ריפו.</p>
+      <pre><code>gh repo edit --description "Short description"
+gh repo edit --homepage "https://&lt;user&gt;.github.io/my-site/"
+gh repo edit --add-topic frontend --add-topic ai
+gh repo view --web          # פותח את עמוד הריפו בדפדפן</code></pre>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 

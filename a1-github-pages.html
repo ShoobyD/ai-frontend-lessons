@@ -46,7 +46,7 @@
     <li><label><input type="checkbox" id="s2"><span>בוחרים שם לענף הראשי ויוצרים ריפו מקומי: <code>git init -b &lt;branch&gt;</code>. אותו שם ישמש בהפעלת Pages. (<a href="#faq-branch">איך בוחרים שם, ומתי מספיק <code>git init</code></a>)</span></label></li>
     <li><label><input type="checkbox" id="s4"><span>יוצרים קובץ ריק בשם <code>.nojekyll</code> בשורש התיקייה, למשל עם <a class="term-link" href="index.html#glossary/touch" target="_top"><code>touch .nojekyll</code></a>.</span></label></li>
     <li><label><input type="checkbox" id="s5"><span>מריצים <code>git status</code> ובודקים שרשימת הקבצים היא בדיוק מה שאמור להתפרסם. אחר כך: <code>git add .</code> ו-<code>git commit -m "Initial site"</code>.</span></label></li>
-    <li><label><input type="checkbox" id="s6"><span>יוצרים את הריפו ב-GitHub ודוחפים אליו: <code>gh repo create my-site --public --source=. --push</code></span></label></li>
+    <li><label><input type="checkbox" id="s6"><span>יוצרים את הריפו ב-GitHub ודוחפים אליו: <a class="term-link" href="index.html#glossary/gh-repo-create" target="_top"><code>gh repo create my-site --public --source=. --push</code></a>. (<a href="#faq-repo-meta">תיאור, כתובת ו-topics</a>)</span></label></li>
     <li><label><input type="checkbox" id="s7"><span>מפעילים את GitHub Pages מהענף שנבחר ביצירת הריפו, משורש הריפו: <code>gh api repos/{owner}/{repo}/pages -X POST -f "source[branch]=&lt;branch&gt;" -f "source[path]=/"</code></span></label></li>
     <li><label><input type="checkbox" id="s8"><span>בדיקה: אחרי דקה בערך, <code>gh api repos/{owner}/{repo}/pages --jq .status</code> צריך להחזיר <code>built</code>. פותחים את הכתובת בדפדפן ובטלפון.</span></label></li>
     <li><label><input type="checkbox" id="s9"><span>בדיקת עדכון: משנים משהו קטן, עושים commit ו-<code>git push</code>, ומוודאים שהשינוי מופיע באתר.</span></label></li>
@@ -68,6 +68,15 @@
     <p><b>בודקים מה בתוקף</b>, ומאיזה קובץ הוא מגיע:</p>
 <pre><code>git config --show-origin init.defaultBranch</code></pre>
     <p>אם הערך הוא השם הרצוי, מספיק <code>git init</code>. אחרת, <code>-b</code> קובע את השם בלי תלות בהגדרות המחשב.</p>
+  </details>
+  <details class="answer" id="faq-repo-meta">
+    <summary>איך מוסיפים לריפו תיאור, כתובת אתר ו-topics?</summary>
+    <p>אלה הפרטים שמופיעים בעמוד הריפו, בתיבת About: <b>תיאור</b> קצר, <b>כתובת אתר</b> (במקרה הזה, כתובת ה-Pages), ו-<b>topics</b>, תגיות שעוזרות למצוא את הריפו בחיפוש. אפשר לתת חלק מהם כבר ביצירה, ואפשר להוסיף או לשנות אותם בכל זמן:</p>
+<pre><code>gh repo create my-site --public --source=. --push --description "..." --homepage "https://&lt;user&gt;.github.io/my-site/"
+
+gh repo edit --description "..." --homepage "https://&lt;user&gt;.github.io/my-site/"
+gh repo edit --add-topic frontend --add-topic ai</code></pre>
+    <p>שפת התיאור היא בחירה: תיאור באנגלית מגיע לקהל רחב יותר בחיפוש, ותיאור בשפת התוכן מבהיר מיד למי הוא מיועד.</p>
   </details>
   <details class="answer" id="faq-nested">
     <summary>התיקייה נמצאת בתוך פרויקט אחר. זו בעיה?</summary>
