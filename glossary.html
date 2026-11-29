@@ -141,7 +141,10 @@ git add -p             # עובר על השינויים חלק אחר חלק ו�
     <article class="term" id="git-commit">
       <h3><code>git commit</code></h3>
       <p>שומר את השינויים המסומנים כנקודה בהיסטוריה, עם הודעה שמתארת אותם.</p>
-      <pre><code>git commit -m "Add glossary page"</code></pre>
+      <pre><code>git commit -m "Add glossary page"
+git commit --amend --no-edit       # מצרף את מה שסומן ל-commit האחרון, באותה הודעה
+git commit --amend -m "New text"   # מחליף את ההודעה של ה-commit האחרון</code></pre>
+      <p><code>--amend</code> מחליף את ה-commit האחרון ב-commit חדש, שכולל את התוכן הקודם ועוד את מה שסומן עכשיו עם <code>git add</code>. שינויים שלא סומנו לא נכנסים. ה-commit החדש מקבל מזהה חדש, ולכן משתמשים בזה רק לפני <code>push</code>: אחרי push, תיקון כזה מחייב push בכוח ועלול לשבש למי שכבר משך את ה-commit הישן. <code>--no-edit</code> שומר את ההודעה הקיימת. בלעדיו, git פותח עורך כדי לערוך אותה.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
