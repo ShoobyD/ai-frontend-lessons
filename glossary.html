@@ -156,7 +156,12 @@ gh repo view --web          # פותח את עמוד הריפו בדפדפן</co
 
     <article class="term" id="gh-api">
       <h3><code>gh api</code></h3>
-      <p>שולח בקשה ל-REST API של GitHub עם ההרשאות של המשתמש המחובר. בתוך ריפו, <code>{owner}</code> ו-<code>{repo}</code> מוחלפים אוטומטית בערכים שלו. <code>-f</code> מוסיף שדה לבקשה, ו-<code>--jq</code> שולף חלק מהתשובה.</p>
+      <p>שולח בקשה ל-REST API של GitHub עם ההרשאות של המשתמש המחובר, ומדפיס את התשובה כ-JSON. בתוך ריפו, <code>{owner}</code> ו-<code>{repo}</code> מוחלפים אוטומטית בערכים שלו.</p>
+      <ul>
+        <li><code>-X</code>: שיטת ה-HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>). ברירת המחדל היא <code>GET</code>, ואם יש שדות היא <code>POST</code>.</li>
+        <li><code>-f key=value</code>: שדה בגוף הבקשה, כמחרוזת. <code>key[sub]=value</code> יוצר אובייקט מקונן. <code>-F</code> דומה, אבל ממיר מספרים ו-<code>true</code>/<code>false</code> לסוג המתאים.</li>
+        <li><code>--jq</code>: שולף חלק מהתשובה, בתחביר של <a class="term-link" href="#jq"><code>jq</code></a>.</li>
+      </ul>
       <pre><code>gh api user --jq .id
 gh api repos/{owner}/{repo}/pages -X POST -f "source[branch]=&lt;branch&gt;" -f "source[path]=/"
 gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
@@ -167,6 +172,20 @@ gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
   <section class="group" aria-labelledby="g-shell">
     <h2 id="g-shell">טרמינל</h2>
     <p class="group-note">פקודות כלליות של מעטפת הפקודות. התחביר תלוי במעטפת: Bash (כולל Git Bash, macOS ו-Linux) או PowerShell.</p>
+
+    <article class="term" id="jq">
+      <h3><code>jq</code></h3>
+      <p>שפה קצרה לסינון ועיבוד של JSON בטרמינל. כותבים "נתיב" בתוך ה-JSON, ומקבלים רק את החלק המבוקש. <code>gh</code> כולל אותה מובנית דרך הדגל <code>--jq</code>, כך שלא צריך להתקין כלום. יש גם כלי עצמאי בשם <code>jq</code>, שמתקינים בנפרד.</p>
+      <pre><code>.status                  # שדה אחד
+.source.branch           # שדה בתוך אובייקט
+.[0]                     # האיבר הראשון במערך
+.[].name                 # השדה name מכל איבר במערך
+{status, url: .html_url} # אובייקט חדש עם שדות נבחרים
+
+gh api user --jq .login
+gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
 
     <article class="term" id="touch">
       <h3><code>touch</code></h3>
