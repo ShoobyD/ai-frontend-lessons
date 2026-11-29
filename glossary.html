@@ -28,7 +28,7 @@
 
     <article class="term" id="clear">
       <h3><code>/clear</code></h3>
-      <p>מתחיל שיחה חדשה עם הקשר ריק. ההיסטוריה של השיחה הקודמת נעלמת מההקשר, אבל קובצי ההוראות (<code>CLAUDE.md</code> וחוקים) נשארים. השיחה הקודמת עדיין זמינה דרך <code>/resume</code>.</p>
+      <p>מתחיל שיחה חדשה עם הקשר ריק. ההיסטוריה של השיחה הקודמת נעלמת מההקשר, אבל קובצי ההוראות (<code>CLAUDE.md</code> וחוקים) נשארים. השיחה הקודמת עדיין זמינה דרך <a class="term-link" href="#resume"><code>/resume</code></a>.</p>
       <p><b>מתי משתמשים:</b> כשעוברים למשימה חדשה, וכשמשנים קובץ הוראות באמצע שיחה ורוצים שהשינוי ייכנס לתוקף.</p>
       <pre><code>/clear
 /clear refactor-header     # נותן שם לשיחה הקודמת, כדי למצוא אותה ב-/resume</code></pre>
@@ -43,6 +43,14 @@
       <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
     </article>
 
+    <article class="term" id="resume">
+      <h3><code>/resume</code></h3>
+      <p>חוזר לשיחה קודמת, עם כל ההיסטוריה שלה. בלי ארגומנט נפתחת רשימה לבחירה. אפשר גם להתחיל את Claude Code ישירות בשיחה קודמת מהטרמינל.</p>
+      <pre><code>/resume
+claude --continue          # השיחה האחרונה בתיקייה הנוכחית
+claude --resume           # רשימת שיחות לבחירה</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
+    </article>
     <article class="term" id="context">
       <h3><code>/context</code></h3>
       <p>מציג כמה מקום תופס כל חלק בהקשר של השיחה: הנחיות המערכת, כלים, קובצי הוראות והודעות. התצוגה היא רשת צבעונית, ומתחתיה הצעות לחיסכון במקום.</p>
@@ -112,14 +120,21 @@ git config --global init.defaultBranch &lt;branch&gt;   # שם ברירת המח
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
+    <article class="term" id="git-status">
+      <h3><code>git status</code></h3>
+      <p>מראה את מצב הריפו: באיזה ענף נמצאים, אילו קבצים השתנו, מה כבר סומן ל-commit הבא ומה עוד לא, ואם יש commits שעוד לא נדחפו (<code>ahead</code>). זו הפקודה לבדוק איתה לפני כל <code>git add</code> ו-<code>git commit</code>.</p>
+      <pre><code>git status
+git status --short --branch   # תצוגה מקוצרת</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
     <article class="term" id="git-add">
       <h3><code>git add</code></h3>
-      <p>מסמן שינויים שייכנסו ל-commit הבא (staging). <code>git status</code> מראה מה מסומן ומה לא.</p>
+      <p>מסמן שינויים שייכנסו ל-commit הבא (staging). <a class="term-link" href="#git-status"><code>git status</code></a> מראה מה מסומן ומה לא.</p>
       <pre><code>git status
 git add .              # כל השינויים בתיקייה
 git add index.html     # קובץ אחד
 git add -p             # עובר על השינויים חלק אחר חלק ובוחרים מה להוסיף</code></pre>
-      <p><code>-p</code> (patch) מאפשר לפצל שינויים באותו קובץ לכמה commits, כשהם עוסקים בנושאים שונים. הוא אינטראקטיבי: לכל חלק עונים <code>y</code> (להוסיף), <code>n</code> (לדלג), <code>s</code> (לפצל לחלקים קטנים יותר) או <code>q</code> (לסיים). <code>git diff --staged</code> מראה מה כבר סומן. כלים גרפיים כמו GitHub Desktop ו-WebStorm מאפשרים את אותו דבר בבחירת שורות.</p>
+      <p><code>-p</code> (patch) מאפשר לפצל שינויים באותו קובץ לכמה commits, כשהם עוסקים בנושאים שונים. הוא אינטראקטיבי: לכל חלק עונים <code>y</code> (להוסיף), <code>n</code> (לדלג), <code>s</code> (לפצל לחלקים קטנים יותר) או <code>q</code> (לסיים). <a class="term-link" href="#git-diff"><code>git diff --staged</code></a> מראה מה כבר סומן. כלים גרפיים כמו GitHub Desktop ו-WebStorm מאפשרים את אותו דבר בבחירת שורות.</p>
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
@@ -130,6 +145,23 @@ git add -p             # עובר על השינויים חלק אחר חלק ו�
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
+    <article class="term" id="git-diff">
+      <h3><code>git diff</code></h3>
+      <p>מראה מה השתנה, שורה אחר שורה. בלי ארגומנטים: שינויים שעוד לא סומנו. עם <code>--staged</code>: מה שסומן ויכנס ל-commit הבא.</p>
+      <pre><code>git diff
+git diff --staged
+git diff --stat          # רק רשימת קבצים ומספר שורות</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+    <article class="term" id="git-log">
+      <h3><code>git log</code></h3>
+      <p>מציג את היסטוריית ה-commits של הענף, מהחדש לישן: מזהה, מחבר, תאריך והודעה.</p>
+      <pre><code>git log
+git log --oneline -5           # חמשת האחרונים, שורה לכל אחד
+git log --stat                 # עם רשימת הקבצים שהשתנו
+git log -3 --format="%h %ae"   # מזהה מקוצר וכתובת המייל של המחבר</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
     <article class="term" id="git-push">
       <h3><code>git push</code></h3>
       <p>שולח את ה-commits המקומיים לריפו המרוחק. בריפו שמחובר ל-GitHub Pages, ה-push הוא גם הפרסום.</p>
@@ -156,6 +188,14 @@ gh repo view --web          # פותח את עמוד הריפו בדפדפן</co
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
+    <article class="term" id="gh-repo-view">
+      <h3><code>gh repo view</code></h3>
+      <p>מציג פרטים על ריפו: תיאור, README וכתובת. בתוך תיקייה של ריפו הוא פועל על אותו ריפו.</p>
+      <pre><code>gh repo view
+gh repo view --web                                   # פותח בדפדפן
+gh repo view --json description,homepageUrl --jq .   # שדות נבחרים כ-JSON</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
     <article class="term" id="gh-api">
       <h3><code>gh api</code></h3>
       <p>שולח בקשה ל-REST API של GitHub עם ההרשאות של המשתמש המחובר, ומדפיס את התשובה כ-JSON. בתוך ריפו, <code>{owner}</code> ו-<code>{repo}</code> מוחלפים אוטומטית בערכים שלו.</p>
@@ -175,6 +215,20 @@ gh api repos/{owner}/{repo}/pages --jq .status</code></pre>
     <h2 id="g-shell">טרמינל</h2>
     <p class="group-note">פקודות כלליות של מעטפת הפקודות. התחביר תלוי במעטפת: Bash (כולל Git Bash, macOS ו-Linux) או PowerShell.</p>
 
+    <article class="term" id="cd">
+      <h3><code>cd</code></h3>
+      <p>עובר לתיקייה אחרת. נתיב יחסי, כמו <code>cd lessons</code>, מתפרש ביחס לתיקייה הנוכחית, ולכן נכשל אם כבר נמצאים בתוכה. <code>cd ..</code> עולה רמה אחת, ו-<code>cd</code> בלי ארגומנט עובר לתיקיית הבית.</p>
+      <pre><code>cd lessons
+cd ..
+cd /c/Users/me/project      # נתיב מלא ב-Git Bash: C: נכתב /c/</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
+    <article class="term" id="pwd">
+      <h3><code>pwd</code></h3>
+      <p>מדפיס את התיקייה הנוכחית (print working directory). שימושי לפני <code>cd</code> עם נתיב יחסי, או לפני פקודה שתלויה במיקום, כמו <code>git init</code>.</p>
+      <pre><code>pwd</code></pre>
+      <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
+    </article>
     <article class="term" id="jq">
       <h3><code>jq</code></h3>
       <p>שפה קצרה לסינון ועיבוד של JSON בטרמינל. כותבים "נתיב" בתוך ה-JSON, ומקבלים רק את החלק המבוקש. <code>gh</code> כולל אותה מובנית דרך הדגל <code>--jq</code>, כך שלא צריך להתקין כלום. יש גם כלי עצמאי בשם <code>jq</code>, שמתקינים בנפרד.</p>
