@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  Source of og-image.png: the link-preview card (OpenGraph, Twitter, GitHub social preview).
+  Fixed 1200x630. To re-render, from the lessons folder (Git Bash):
+    "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --hide-scrollbars \
+      --window-size=1200,630 --virtual-time-budget=5000 \
+      --screenshot="$(cygpath -w "$PWD/og/og-image.png")" "file:///$(cygpath -m "$PWD/og/card.html")"
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Preview card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=Rubik:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#111614; --fg:#e3eae6; --muted:#97a7a0; --line:#2b3531; --accent:#8cc5b0; --soft:#1e2e28;
+  --display:"Rubik","Heebo",system-ui,sans-serif; --body:"Heebo",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);position:relative}
+.card{position:absolute;inset:0;padding:72px 88px;display:flex;flex-direction:column}
+.rule{position:absolute;inset-block:0;inset-inline-start:0;width:14px;background:var(--accent)}
+.eyebrow{font:500 22px var(--mono);letter-spacing:.08em;color:var(--accent);direction:ltr;text-align:right;margin:0}
+h1{font:700 112px/1.05 var(--display);margin:36px 0 0;letter-spacing:-.01em}
+.track{font:500 54px/1.2 var(--display);color:var(--accent);margin:10px 0 0}
+.sub{font:400 32px/1.45 var(--body);color:var(--muted);margin:34px 0 0;max-width:900px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--line);padding-top:26px}
+bdi{white-space:nowrap}
+.url{font:500 24px var(--mono);color:var(--fg);direction:ltr;unicode-bidi:isolate}
+.tags{display:flex;gap:12px}
+.tags span{font:500 20px var(--mono);color:var(--accent);background:var(--soft);padding:6px 14px;border-radius:8px;direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="rule"></div>
+<main class="card">
+  <p class="eyebrow">AI-ASSISTED FRONTEND</p>
+  <h1>שיעורים</h1>
+  <p class="track">מסלול AI בפרונטאנד</p>
+  <p class="sub">שיעורים אינטראקטיביים בעברית על פיתוח פרונטאנד בעזרת <bdi>Claude Code</bdi>, עם תרגילים ומקרא פקודות.</p>
+  <div class="foot">
+    <span class="url">shoobyd.github.io/ai-frontend-lessons</span>
+    <div class="tags"><span>Claude Code</span><span>MCP</span><span>Skills</span></div>
+  </div>
+</main>
+</body>
+</html>
+
