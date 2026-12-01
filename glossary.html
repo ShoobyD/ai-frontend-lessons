@@ -51,6 +51,35 @@ claude --continue          # <span class="c" dir="rtl">השיחה האחרונה
 claude --resume           # <span class="c" dir="rtl">רשימת שיחות לבחירה</span></code></pre>
       <p class="meta">נלמד ב: <a href="index.html#01-claude-md" target="_top">01 · CLAUDE.md</a></p>
     </article>
+    <article class="term" id="branch">
+      <h3><code>/branch</code></h3>
+      <p>מפצל את השיחה הנוכחית: יוצר עותק שלה עד הנקודה הזו, ועובר להמשיך בעותק. השיחה המקורית נשמרת כמו שהיא, ואפשר לחזור אליה עם <a class="term-link" href="#resume"><code>/resume</code></a>. בלי שם, הענף נקרא לפי ההודעה הראשונה בשיחה.</p>
+      <p><b>מתי משתמשים:</b> כדי לנסות כיוון אחר בלי לאבד את מה שכבר נבנה, או כדי להמשיך משימה חדשה עם כל ההקשר של השיחה.</p>
+      <pre><code>/branch
+/branch try-other-layout
+<a class="term-link" href="#fork">/fork</a>                               # <span class="c" dir="rtl">עותק שרץ ברקע, וממשיכים לעבוד כאן</span>
+claude --continue --fork-session    # <span class="c" dir="rtl">מהטרמינל: עותק של השיחה האחרונה בתיקייה</span>
+claude --resume &lt;id&gt; --fork-session  # <span class="c" dir="rtl">מהטרמינל: עותק של שיחה מסוימת</span></code></pre>
+      <p>בעותק שנפתח מהטרמינל צריך לאשר הרשאות מחדש, כי אישורים מסוג "allow for this session" לא עוברים לתהליך חדש.</p>
+    </article>
+
+    <article class="term" id="fork">
+      <h3><code>/fork</code></h3>
+      <p>מעתיק את השיחה הנוכחית לשיחה חדשה שרצה ברקע, וממשיכים לעבוד בשיחה הנוכחית. אפשר לצרף הוראה, והעותק יתחיל לעבוד עליה מיד. כשתצוגת הסוכנים (agent view) כבויה, <code>/fork</code> מפעיל במקום זה subagent שמקבל עותק של השיחה.</p>
+      <p><b>מתי משתמשים:</b> כדי להריץ כיוון צדדי במקביל, עם כל ההקשר של השיחה, בלי לעזוב אותה.</p>
+      <pre><code>/fork
+/fork &lt;prompt&gt;     # <span class="c" dir="rtl">העותק מתחיל לעבוד על ההוראה</span></code></pre>
+      <p><b>ההבדל בין הפקודות:</b> <a class="term-link" href="#branch"><code>/branch</code></a> עובר לעותק וממשיך בו. <code>/fork</code> משאיר את העותק לרוץ ברקע וממשיך כאן. <a class="term-link" href="#rewind"><code>/rewind</code></a> חוזר אחורה באותה שיחה, בלי עותק.</p>
+    </article>
+
+    <article class="term" id="rewind">
+      <h3><code>/rewind</code></h3>
+      <p>מחזיר את השיחה, את הקוד או את שניהם לנקודה קודמת, בתוך אותה שיחה. זה לא פיצול: מה שאחרי הנקודה לא נשמר בשיחה נפרדת. אותו תפריט נפתח גם בלחיצה כפולה על <code>Esc</code> כששורת הקלט ריקה.</p>
+      <pre><code>/rewind
+Esc Esc     # <span class="c" dir="rtl">כששורת הקלט ריקה</span></code></pre>
+      <p class="meta">שמות נוספים: <code>/checkpoint</code>, <code>/undo</code></p>
+    </article>
+
     <article class="term" id="context">
       <h3><code>/context</code></h3>
       <p>מציג כמה מקום תופס כל חלק בהקשר של השיחה: הנחיות המערכת, כלים, קובצי הוראות והודעות. התצוגה היא רשת צבעונית, ומתחתיה הצעות לחיסכון במקום.</p>
