@@ -167,6 +167,15 @@ git add -p             # <span class="c" dir="rtl">עובר על השינויי�
       <p class="meta">נלמד ב: <a href="index.html#a1-github-pages" target="_top">נספח A1&rlm; · GitHub Pages</a></p>
     </article>
 
+    <article class="term" id="git-rm">
+      <h3><code>git rm</code></h3>
+      <p>מוחק קובץ מהריפו ומסמן את המחיקה ל-commit הבא. עם <code>--cached</code> הקובץ נמחק רק מה-staging, ונשאר בתיקייה. משתמשים בזה כשקובץ סומן בטעות, או כשרוצים ש-git יפסיק לעקוב אחרי קובץ שנוסף ל-<code>.gitignore</code>.</p>
+      <pre><code>git rm old.html             # <span class="c" dir="rtl">מוחק מהתיקייה ומהריפו</span>
+git rm --cached secret.env   # <span class="c" dir="rtl">מפסיק לעקוב, הקובץ נשאר בתיקייה</span>
+git rm --cached -r build     # <span class="c" dir="rtl">אותו דבר לתיקייה שלמה</span></code></pre>
+      <p>ריפו שנמצא בתוך ריפו אחר (embedded repository) נכנס ל-staging כמצביע ל-commit ולא כקבצים. אם זה קרה בטעות, מוציאים אותו עם <code>git rm --cached &lt;folder&gt;</code> ומוסיפים אותו ל-<code>.gitignore</code>.</p>
+    </article>
+
     <article class="term" id="git-commit">
       <h3><code>git commit</code></h3>
       <p>שומר את השינויים המסומנים כנקודה בהיסטוריה, עם הודעה שמתארת אותם.</p>
